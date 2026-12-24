@@ -29,13 +29,13 @@ export default function ActiveProjects() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
       <div className="mb-8 flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-text">Active projects</h2>
+        <h2 className="text-2xl font-bold text-text">Projects in production</h2>
       </div>
 
       <p className="text-muted leading-relaxed mb-4">
         These projects are deployed and running in production today. I'm a strong advocate for
         open-source and self-hosted software - several of these also let me manage my own data,
-        like photos and videos, on servers I control.
+        like photos and videos, on servers I control. There are also documentation for those projects at github.
       </p>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
