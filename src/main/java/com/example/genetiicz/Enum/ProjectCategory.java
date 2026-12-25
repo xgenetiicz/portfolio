@@ -9,13 +9,13 @@ public enum ProjectCategory {
     HARDWARE,
     OTHER;
 
-    public enum SubProjectCateogory {
+    public enum SubProjectCategory {
         Java(SOFTWARE),
         C(SOFTWARE);
 
         private final ProjectCategory projectCategory;
 
-        SubProjectCateogory(ProjectCategory projectCategory) {
+        SubProjectCategory(ProjectCategory projectCategory) {
             this.projectCategory = projectCategory;
         }
 
@@ -24,9 +24,9 @@ public enum ProjectCategory {
         }
 
         //List to retrieve all child categories to parent
-        public static List<SubProjectCateogory> getSubByParent(ProjectCategory projectCategory) {
-            List<SubProjectCateogory> matchingCategories = new ArrayList<>();
-            for (SubProjectCateogory sub : values()) {
+        public static List<SubProjectCategory> getSubByParent(ProjectCategory projectCategory) {
+            List<SubProjectCategory> matchingCategories = new ArrayList<>();
+            for (SubProjectCategory sub : values()) {
                 if (sub.projectCategory == projectCategory) {
                     matchingCategories.add(sub);
                 }

@@ -84,6 +84,7 @@ public class ProjectService {
             project.setFeatured(projectDTO.isFeatured());
             project.setActiveOnHomepage(projectDTO.isActiveOnHomepage());
             project.setProjectCategory(projectDTO.getProjectCategory());
+            project.setSubProjectCategory(projectDTO.getSubProjectCategory()); //set the values for the sub also.
             project.setUserEntity(projectAdmin.get());
 
             // project.setProjectFile(projectDTO.getProjectFile());

@@ -60,6 +60,10 @@ public class ProjectEntity {
     @Column
     private ProjectCategory projectCategory;
 
+    @Enumerated(EnumType.STRING)
+    @Column
+    private ProjectCategory.SubProjectCategory subProjectCategory;
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     private UserEntity userEntity;

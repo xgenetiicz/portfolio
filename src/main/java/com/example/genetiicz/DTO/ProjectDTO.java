@@ -60,4 +60,7 @@ public class ProjectDTO {
     }
 
     private ProjectCategory projectCategory;
+
+    //this is an nested enum. I want the categories to have sub categories also.
+    private ProjectCategory.SubProjectCategory subProjectCategory;
 }
