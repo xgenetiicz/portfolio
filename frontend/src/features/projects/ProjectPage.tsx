@@ -5,7 +5,8 @@ import AddProjectModal from "./AddProjectModal";
 import EditProjectModal from "./EditProjectModal";
 import ViewProjectModal from "./ViewProjectModal";
 import { getProjects, deleteProject } from "./api";
-import type { ProjectDTO, ProjectCategory } from "./types";
+import type { ProjectDTO, ProjectCategory, SubProjectCategory } from "./types";
+import { subCategoryOptions } from "./subCategories";
 import FabButton from "../../components/FabButton";
 import { useAuth } from "../auth/AuthContext";
 
@@ -26,6 +27,7 @@ export default function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const activeCategory = searchParams.get("category") as ProjectCategory | null;
+  const activeSubCategory = searchParams.get("sub") as SubProjectCategory | null;
 
   function loadProjects() {
     setIsLoading(true);
@@ -65,13 +67,27 @@ export default function ProjectsPage() {
       const next = new URLSearchParams(prev);
       if (activeCategory === category) next.delete("category");
       else next.set("category", category);
+      next.delete("sub");
       return next;
     });
   }
 
-  const filteredProjects = activeCategory
-    ? projects.filter((project) => project.projectCategory === activeCategory)
-    : projects;
+  function handleSubCategoryClick(subCategory: SubProjectCategory) {
+    setSearchParams(function updateParams(prev) {
+      const next = new URLSearchParams(prev);
+      if (activeSubCategory === subCategory) next.delete("sub");
+      else next.set("sub", subCategory);
+      return next;
+    });
+  }
+
+  const filteredProjects = projects.filter(function matchesFilters(project) {
+    if (activeCategory && project.projectCategory !== activeCategory) return false;
+    if (activeSubCategory && project.subProjectCategory !== activeSubCategory) return false;
+    return true;
+  });
+
+  const hasSubCategories = activeCategory !== null && subCategoryOptions[activeCategory]?.length > 0;
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-16 font-mono">
@@ -86,20 +102,42 @@ export default function ProjectsPage() {
 
       {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
 
-      <div className="mb-6 flex gap-2 justify-center">
+      <div className={`flex gap-2 justify-center ${hasSubCategories ? "mb-16" : "mb-6"}`}>
         {categoryFilters.map(function renderFilter(filter) {
           const isSelected = activeCategory === filter.value;
+          const subCategories = subCategoryOptions[filter.value];
           return (
-            <button
-              key={filter.value}
-              type="button"
-              onClick={() => handleCategoryClick(filter.value)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                isSelected ? "border-accent bg-accent text-bg" : "border-line text-muted hover:border-accent hover:text-accent"
-              }`}
-            >
-              {filter.label}
-            </button>
+            <div key={filter.value} className="relative">
+              <button
+                type="button"
+                onClick={() => handleCategoryClick(filter.value)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  isSelected ? "border-accent bg-accent text-bg" : "border-line text-muted hover:border-accent hover:text-accent"
+                }`}
+              >
+                {filter.label}
+              </button>
+
+              {isSelected && subCategories.length > 0 && (
+                <div className="absolute left-1/2 top-full mt-2 flex -translate-x-1/2 gap-2">
+                  {subCategories.map(function renderSubFilter(sub) {
+                    const isSubSelected = activeSubCategory === sub.value;
+                    return (
+                      <button
+                        key={sub.value}
+                        type="button"
+                        onClick={() => handleSubCategoryClick(sub.value)}
+                        className={`rounded-full border px-3 py-1 text-[11px] font-bold transition-colors ${
+                          isSubSelected ? "border-accent bg-accent text-bg" : "border-line text-muted hover:border-accent hover:text-accent"
+                        }`}
+                      >
+                        {sub.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

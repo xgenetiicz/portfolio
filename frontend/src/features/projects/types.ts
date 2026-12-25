@@ -10,6 +10,7 @@ export type ContentType =
   | "PDF";
 
 export type ProjectCategory = "SOFTWARE" | "HARDWARE" | "OTHER";
+export type SubProjectCategory = "Java" | "C";
 
 export interface ContentDTO {
   contentId: number;
@@ -34,4 +35,5 @@ export interface ProjectDTO {
   imagePath: string | null;
   content: ContentDTO[];
   projectCategory: ProjectCategory;
+  subProjectCategory: SubProjectCategory | null;
 }

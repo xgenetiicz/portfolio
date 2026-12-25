@@ -37,5 +37,5 @@ export default function AboutSection() {
       <div className="flex flex-wrap gap-3">
       </div>
     </section>
-  );z
+  );
 }

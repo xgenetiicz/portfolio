@@ -9,6 +9,7 @@ import {
   deleteContent,
 } from "./api";
 import type { ProjectDTO, ProjectCategory, ContentDTO } from "./types";
+import { subCategoryOptions } from "./subCategories";
 import Button from "../../components/Button";
 
 interface EditProjectModalProps {
@@ -309,7 +310,7 @@ export default function EditProjectModal(props: EditProjectModalProps) {
                   <button
                     key={option.value}
                     type="button"
-                    onClick={() => setForm({ ...form, projectCategory: option.value })}
+                    onClick={() => setForm({ ...form, projectCategory: option.value, subProjectCategory: null })}
                     className={`flex items-center gap-[7px] px-[18px] py-[10px] text-[13px] font-bold transition-colors ${
                       isSelected ? "bg-accent text-bg" : "text-muted"
                     }`}
@@ -320,6 +321,29 @@ export default function EditProjectModal(props: EditProjectModalProps) {
               })}
             </div>
           </div>
+
+          {subCategoryOptions[form.projectCategory].length > 0 && (
+            <div className="mb-[22px]">
+              <span className={fieldLabelClasses}>Subcategory</span>
+              <div className="inline-flex overflow-hidden rounded-[10px] border border-line">
+                {subCategoryOptions[form.projectCategory].map(function renderSubCategoryOption(option) {
+                  const isSelected = form.subProjectCategory === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setForm({ ...form, subProjectCategory: isSelected ? null : option.value })}
+                      className={`flex items-center gap-[7px] px-[18px] py-[10px] text-[13px] font-bold transition-colors ${
+                        isSelected ? "bg-accent text-bg" : "text-muted"
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="mb-[22px] grid grid-cols-2 gap-[18px]">
             <div>
